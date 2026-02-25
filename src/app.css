@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-sudoku-bg text-sudoku-text min-h-screen;
+  }
+}
+
+@layer components {
+  .sudoku-cell {
+    @apply w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center 
+           text-lg sm:text-xl font-semibold
+           bg-sudoku-cell border border-slate-600
+           transition-all duration-150 ease-in-out
+           focus:outline-none focus:ring-2 focus:ring-sudoku-accent;
+  }
+  
+  .sudoku-cell-given {
+    @apply text-sudoku-given cursor-not-allowed;
+  }
+  
+  .sudoku-cell-input {
+    @apply text-white cursor-pointer hover:bg-sudoku-highlight;
+  }
+  
+  .sudoku-cell-selected {
+    @apply bg-sudoku-highlight ring-2 ring-sudoku-accent;
+  }
+  
+  .sudoku-cell-error {
+    @apply bg-red-900/50 text-red-400;
+  }
+  
+  .sudoku-cell-highlight {
+    @apply bg-sudoku-highlight/50;
+  }
+
+  /* 3x3 box borders */
+  .border-right-thick {
+    @apply border-r-2 border-r-slate-400;
+  }
+  
+  .border-bottom-thick {
+    @apply border-b-2 border-b-slate-400;
+  }
+  
+  .number-button {
+    @apply w-10 h-10 sm:w-12 sm:h-12 rounded-lg
+           bg-sudoku-cell text-white font-bold text-lg
+           hover:bg-sudoku-highlight active:bg-sudoku-accent
+           transition-colors duration-150
+           disabled:opacity-30 disabled:cursor-not-allowed;
+  }
+  
+  .action-button {
+    @apply px-4 py-2 rounded-lg font-semibold
+           transition-colors duration-150;
+  }
+  
+  .action-button-primary {
+    @apply bg-sudoku-accent text-white hover:bg-red-600;
+  }
+  
+  .action-button-secondary {
+    @apply bg-slate-700 text-white hover:bg-slate-600;
+  }
+}
